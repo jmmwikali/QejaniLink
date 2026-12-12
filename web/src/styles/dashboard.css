@@ -1,0 +1,91 @@
+/* Mode switch, business navigation and admin navigation. Customer navigation lives in discover.css. */
+
+/* ---------- mode switch ---------- */
+.mode-switch { display: flex; flex: 0 0 auto; padding: 3px; gap: 2px; background: var(--color-white); border: 1.5px solid var(--color-ink); border-radius: var(--radius-pill); box-shadow: var(--shadow-tactile-sm); }
+.mode-switch a { display: flex; align-items: center; min-height: 36px; padding: 0 11px; border-radius: var(--radius-pill); font-family: var(--font-display); font-weight: 700; font-size: .84rem; text-decoration: none; }
+.mode-switch a:hover { background: var(--color-surface-2); }
+.mode-switch a.on { background: var(--color-ink); color: var(--color-accent); }
+@media (max-width: 599px) {
+  /* Make room for the switch: mark only (the link keeps its "QejaniLink home" label). */
+  .site-header.has-switch .logo span { display: none; }
+  .site-header.has-switch .search-link { display: none; }
+}
+@media (max-width: 359px) { .site-header.has-switch .inner { gap: 4px; padding-inline: 10px; } .mode-switch a { padding: 0 8px; } }
+@media (min-width: 900px) and (max-width: 1179px) {
+  .site-header.has-switch .header-search { display: none; }
+  .site-header.has-switch .search-link { display: inline-flex; }
+  .site-header.has-switch .header-actions { margin-left: auto; }
+  .site-header.has-switch .nav-links { margin-left: 0; gap: 2px; }
+  .site-header.has-switch .nav-links a { padding-inline: 10px; white-space: nowrap; }
+}
+.site-header:not(:has(.nav-links)) .header-actions { margin-left: auto; }
+
+/* ---------- dashboard frame ---------- */
+.dash { display: grid; grid-template-columns: minmax(0, 1fr); }
+.dash-main { min-width: 0; padding: var(--space-5) var(--space-4) calc(108px + env(safe-area-inset-bottom)); }
+.biz-side, .admin-side { display: none; }
+.nav-count { display: inline-grid; place-items: center; min-width: 20px; height: 20px; padding: 0 5px; border-radius: var(--radius-pill); background: var(--color-action); color: var(--color-ink); border: 1.5px solid var(--color-ink); font-family: var(--font-body); font-size: .7rem; font-weight: 800; line-height: 1; }
+
+/* ---------- business: floating dock ---------- */
+.dock { position: fixed; z-index: 29; left: 10px; right: 10px; bottom: calc(10px + env(safe-area-inset-bottom)); max-width: 520px; margin-inline: auto; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 4px; padding: 6px; background: var(--color-ink); border: 1.5px solid var(--color-ink); border-radius: var(--radius-lg); box-shadow: 4px 4px 0 var(--color-action); }
+.dock > a, .dock > button { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; min-height: 54px; padding: 4px 2px; border: 0; border-radius: var(--radius-md); background: none; color: var(--color-white); font-size: .72rem; font-weight: 700; text-decoration: none; cursor: pointer; -webkit-tap-highlight-color: transparent; transition: background .15s, color .15s; }
+.dock > .active { background: var(--color-accent); color: var(--color-ink); }
+.dock:has(.dock-tray) > a.active { background: none; color: var(--color-white); } /* one highlight while the tray is open */
+.dock-ico { position: relative; display: grid; }
+.dock-ico .nav-count { position: absolute; top: -8px; left: 14px; }
+.dock-tray { position: absolute; left: 0; right: 0; bottom: calc(100% + 10px); display: grid; padding: 6px; background: var(--color-white); border: 1.5px solid var(--color-ink); border-radius: var(--radius-lg); box-shadow: var(--shadow-tactile); animation: tray-up .16s ease-out; }
+.dock-tray a { display: flex; align-items: center; justify-content: space-between; min-height: 48px; padding: 0 14px; border-radius: var(--radius-md); font-weight: 700; text-decoration: none; }
+.dock-tray a.active { background: var(--color-accent); }
+@keyframes tray-up { from { opacity: 0; transform: translateY(8px); } }
+
+/* ---------- admin: section bar ---------- */
+.admin-bar { position: fixed; z-index: 29; left: 0; right: 0; bottom: 0; display: flex; gap: 8px; padding: 8px 12px calc(8px + env(safe-area-inset-bottom)); background: var(--color-paper); border-top: 1.5px solid var(--color-ink); }
+.admin-bar-home { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-width: 72px; border: 1.5px solid var(--color-ink); border-radius: var(--radius-md); background: var(--color-white); font-size: .7rem; font-weight: 700; text-decoration: none; }
+.admin-bar-home.active { background: var(--color-accent); box-shadow: var(--shadow-tactile-sm); }
+.admin-bar-where { flex: 1; min-width: 0; min-height: 54px; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 14px; text-align: left; background: var(--color-ink); color: var(--color-white); border: 1.5px solid var(--color-ink); border-radius: var(--radius-md); box-shadow: 2px 2px 0 var(--color-action); cursor: pointer; }
+.admin-bar-where small { display: block; font-size: .72rem; opacity: .72; }
+.admin-bar-where strong { display: block; font-family: var(--font-display); font-size: 1.05rem; line-height: 1.2; }
+.admin-bar-where svg { transform: rotate(-90deg); color: var(--color-accent); }
+
+/* shared by the admin sheet and sidebar */
+.admin-home { display: flex; align-items: center; gap: 10px; min-height: 46px; padding: 0 12px; border: 1.5px solid var(--color-ink); border-radius: var(--radius-md); background: var(--color-white); font-weight: 700; text-decoration: none; }
+.admin-group { margin-top: var(--space-4); }
+.admin-group-name { display: block; font-family: var(--font-display); font-weight: 600; font-size: .85rem; color: var(--color-muted); padding-bottom: 4px; margin-bottom: 8px; border-bottom: 1.5px solid var(--color-ink); }
+.admin-group-links a { display: flex; align-items: center; min-height: 44px; padding: 0 12px; border: 1.5px solid transparent; border-radius: var(--radius-md); font-weight: 700; text-decoration: none; }
+.admin-group-links a:hover { background: var(--color-white); }
+.admin-home.active, .admin-group-links a.active { background: var(--color-accent); border-color: var(--color-ink); box-shadow: var(--shadow-tactile-sm); }
+.admin-sheet .admin-group-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.admin-sheet .admin-group-links a { min-height: 52px; border-color: var(--color-line); background: var(--color-white); line-height: 1.25; }
+.admin-sheet .admin-group-links a.active { background: var(--color-accent); border-color: var(--color-ink); }
+
+/* While typing on a touch screen, keep the bars out of the keyboard's way. The delayed return stops a bar
+   from reappearing under the finger that is tapping a button just below the field. */
+@media (pointer: coarse) {
+  .dock, .admin-bar { transition: visibility 0s .25s; }
+  body:has(.dash-main :is(input:not([type='checkbox']):not([type='radio']):not([type='file']), textarea):focus) :is(.dock, .admin-bar) { visibility: hidden; transition-delay: 0s; }
+}
+body:has(.dock, .admin-bar) .toasts { bottom: calc(92px + env(safe-area-inset-bottom)); }
+
+/* ---------- desktop ---------- */
+@media (min-width: 900px) {
+  .dock, .admin-bar { display: none; }
+  body:has(.dock, .admin-bar) .toasts { bottom: 16px; }
+  .dash-main { padding: var(--space-6); }
+  .dash-business { grid-template-columns: 264px minmax(0, 1fr); }
+  .dash-admin { grid-template-columns: 240px minmax(0, 1fr); min-height: calc(100vh - var(--header-h)); }
+
+  .biz-side { display: block; padding: var(--space-5) 0 var(--space-5) var(--space-4); }
+  .biz-counter { position: sticky; top: calc(var(--header-h) + 20px); max-height: calc(100vh - var(--header-h) - 40px); overflow-y: auto; display: flex; flex-direction: column; gap: 4px; padding: var(--space-3); background: var(--color-ink); color: var(--color-white); border-radius: var(--radius-lg); box-shadow: 5px 5px 0 var(--color-action); }
+  .biz-who { display: flex; align-items: center; gap: 10px; padding: 0 0 var(--space-3); margin-bottom: var(--space-2); border-bottom: 1px solid rgba(255,255,255,.18); font-family: var(--font-display); line-height: 1.2; }
+  .biz-who .avatar { width: 44px; height: 44px; color: var(--color-ink); }
+  .biz-counter a { display: flex; flex-shrink: 0; align-items: center; gap: 10px; min-height: 44px; padding: 0 12px; border-radius: var(--radius-md); font-weight: 700; text-decoration: none; }
+  .biz-counter a:hover { background: rgba(255,255,255,.1); }
+  .biz-counter a.active { background: var(--color-accent); color: var(--color-ink); }
+  .biz-counter .nav-count { margin-left: auto; }
+  .biz-group { margin: var(--space-2) 0; padding: var(--space-2) 0; border-block: 1px solid rgba(255,255,255,.18); display: flex; flex-direction: column; gap: 2px; }
+  .biz-group-name { padding: 0 12px 2px; font-size: .8rem; color: rgba(255,255,255,.65); }
+  .biz-counter a.biz-public { justify-content: center; margin-top: var(--space-2); border: 1.5px solid rgba(255,255,255,.45); }
+
+  .admin-side { display: block; border-right: 1.5px solid var(--color-ink); }
+  .admin-index { position: sticky; top: var(--header-h); max-height: calc(100vh - var(--header-h)); overflow-y: auto; padding: var(--space-5) var(--space-4); }
+}
